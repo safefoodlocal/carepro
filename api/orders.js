@@ -26,14 +26,22 @@ module.exports = async function handler(req, res) {
   const recent = (hits.get(key) || []).filter((time) => time > now - 3600000);
   if (recent.length >= 8) return res.status(429).json({error:'تم تجاوز عدد المحاولات. يرجى المحاولة لاحقًا.'});
   recent.push(now); hits.set(key, recent);
-  for (const field of ['fullName','email','phone','governorate','city','street']) if (!String(data[field] || '').trim()) return res.status(422).json({error:'يرجى إكمال جميع البيانات المطلوبة.'});
-  const email = String(data.email).trim();
+  const fieldLimits = {fullName:120,email:254,phone:32,governorate:80,city:100,street:240,building:100,floor:40,landmark:400,notes:500};
+  for (const [field, limit] of Object.entries(fieldLimits)) {
+    const value = data[field] ?? '';
+    if (typeof value !== 'string') return res.status(422).json({error:'يرجى مراجعة بيانات الطلب.'});
+    data[field] = value.trim();
+    if (data[field].length > limit) return res.status(422).json({error:'بعض بيانات العنوان أطول من المسموح.'});
+  }
+  for (const field of ['fullName','email','phone','governorate','city','street']) if (!data[field]) return res.status(422).json({error:'يرجى إكمال جميع البيانات المطلوبة.'});
+  const email = data.email;
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(422).json({error:'يرجى إدخال بريد إلكتروني صحيح.'});
-  const name = String(data.fullName).trim(); const phone = String(data.phone).replace(/[^0-9+]/g,'');
-  if (name.length > 120 || phone.length < 8 || phone.length > 18) return res.status(422).json({error:'يرجى مراجعة الاسم ورقم الهاتف.'});
+  const name = data.fullName; const phone = data.phone.replace(/[^0-9+]/g,'');
+  if (phone.length < 8 || phone.length > 18) return res.status(422).json({error:'يرجى مراجعة الاسم ورقم الهاتف.'});
   if (!Array.isArray(data.items) || data.items.length < 1 || data.items.length > 30) return res.status(422).json({error:'سلة التسوق فارغة أو تحتوي على عناصر كثيرة.'});
   const lines = []; let subtotal = 0;
   for (const item of data.items) {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) return res.status(422).json({error:'أحد المنتجات غير صالح. حدّث السلة وحاول مرة أخرى.'});
     const product = products.get(String(item.handle || ''));
     const variant = product?.variants?.find((v) => String(v.id) === String(item.variantId));
     const quantity = Number(item.quantity);
