@@ -1,6 +1,4 @@
 const { randomBytes, createHash } = require('node:crypto');
-const fs = require('node:fs');
-const path = require('node:path');
 const catalog = require('../home-care-products.json');
 const products = new Map(catalog.products.map((product) => [product.handle, product]));
 const hits = new Map();
