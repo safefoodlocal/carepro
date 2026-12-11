@@ -8,9 +8,15 @@ const money = (value) => `${Number(value).toLocaleString('en-US', {minimumFracti
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
   if (req.method !== 'POST') return res.status(405).json({error:'طريقة الطلب غير مدعومة.'});
-  const origin = req.headers.origin;
-  if (origin && req.headers.host && new URL(origin).host !== req.headers.host) return res.status(403).json({error:'مصدر الطلب غير صالح.'});
+  const requestHost = String(req.headers.host || '').toLowerCase();
+  const origin = String(req.headers.origin || '');
+  let originUrl;
+  try { originUrl = new URL(origin); } catch { return res.status(403).json({error:'مصدر الطلب غير صالح.'}); }
+  const productionHost = ['careproco.com', 'www.careproco.com'].includes(requestHost);
+  const localHost = process.env.NODE_ENV !== 'production' && ['localhost', '127.0.0.1', '[::1]'].includes(originUrl.hostname) && originUrl.host === requestHost;
+  if ((!productionHost && !localHost) || originUrl.host.toLowerCase() !== requestHost || (productionHost && originUrl.protocol !== 'https:')) return res.status(403).json({error:'مصدر الطلب غير صالح.'});
   let data = req.body;
   if (typeof data === 'string') { try { data = JSON.parse(data); } catch { data = null; } }
   if (!data || typeof data !== 'object' || Array.isArray(data)) return res.status(400).json({error:'تعذر قراءة بيانات الطلب.'});
