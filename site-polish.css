@@ -1,0 +1,99 @@
+/* Shared Care Pro finish: grouped catalog, accessible mobile controls, and one footer system. */
+.menu-btn,
+.hc-menu-toggle {
+  display: none !important;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid #d9e7eb;
+  border-radius: 14px;
+  background: #f1f7f9 !important;
+  color: #19597c !important;
+  box-shadow: 0 4px 12px rgba(25, 89, 124, .08);
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.menu-btn:hover,
+.hc-menu-toggle:hover { background: #e7f1f4 !important; border-color: #b8d0da; transform: translateY(-1px); }
+.menu-btn:focus-visible,
+.hc-menu-toggle:focus-visible,
+.site-footer a:focus-visible { outline: 3px solid #78b5cd; outline-offset: 3px; }
+.menu-btn::before,
+.hc-menu-toggle::before { content: none !important; }
+.menu-symbol { display: block; width: 23px; height: 23px; overflow: visible; }
+.menu-symbol path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.menu-btn[aria-expanded="true"] .menu-symbol { transform: rotate(90deg); }
+.hc-menu-toggle[aria-expanded="true"] .menu-symbol { transform: rotate(90deg); }
+.menu-symbol { transition: transform .22s ease; }
+
+/* Product groups tell the hospital catalog story at the parent-specialty level. */
+.category-heading-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.category-heading-row h2 { margin: 0; }
+.category-product-count { flex: 0 0 auto; padding: 6px 12px; border: 1px solid #d8e7eb; border-radius: 999px; background: #fff; color: #557381; font-size: .75rem; font-weight: 700; }
+.category-section-header { padding-bottom: 22px; border-bottom: 1px solid #dcebf0; }
+.category-section-header .eyebrow { letter-spacing: 0; }
+.category-section-desc { margin-top: 8px; }
+.ecom-grid.category-products { grid-template-columns: repeat(4,minmax(0,1fr)); align-items: stretch; gap: 18px; }
+.product-category-section[data-product-count="3"] .category-products { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.product-category-section[data-product-count="2"] .category-products { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.category-products .ecom-card { min-height: 0; }
+.category-products .card-media { height: 220px; background: linear-gradient(145deg,#edf5f7,#fff); }
+.category-products .card-body { flex: 1; display: flex; flex-direction: column; }
+.category-products .card-desc { flex: 1; }
+@media (max-width: 1000px) {
+  .ecom-grid.category-products,
+  .product-category-section[data-product-count="3"] .category-products,
+  .product-category-section[data-product-count="2"] .category-products { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 600px) {
+  .ecom-grid.category-products,
+  .product-category-section[data-product-count="3"] .category-products,
+  .product-category-section[data-product-count="2"] .category-products { grid-template-columns: 1fr; gap: 16px; }
+  .category-products .ecom-card { display: grid; grid-template-columns: minmax(110px,.72fr) minmax(0,1fr); align-items: stretch; }
+  .category-products .card-media { height: auto; min-height: 190px; margin: 10px; }
+  .category-products .card-body { padding: 18px 14px; }
+  .category-products .card-desc { font-size: .78rem; }
+  .category-heading-row { align-items: flex-start; }
+  .category-product-count { margin-top: 3px; }
+}
+@media (max-width: 390px) {
+  .category-products .ecom-card { grid-template-columns: 1fr; }
+  .category-products .card-media { height: 220px; }
+}
+
+.site-footer { padding: 0 !important; overflow: hidden; background: #103c55; color: #e5f0f4; }
+.site-footer-main { display: grid; grid-template-columns: 1.25fr .8fr 1fr; gap: clamp(28px,6vw,84px); max-width: 1320px; margin: 0 auto; padding: 54px clamp(24px,5vw,60px) 44px; }
+.site-footer-brand { max-width: 340px; }
+.site-footer-logo { display: inline-flex; align-items: center; gap: 11px; color: #fff !important; font-size: 1.25rem; font-weight: 800; }
+.site-footer-logo img { display: block; width: 42px; height: 42px; padding: 4px; border-radius: 12px; background: #fff; object-fit: contain; }
+.site-footer-brand p { max-width: 300px; margin: 14px 0 20px; color: #c4d7df; font-size: .84rem; line-height: 1.9; }
+.site-footer-social { display: flex; gap: 9px; }
+.site-footer-social a { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid #ffffff35; border-radius: 50%; color: #fff; font-size: 1rem; font-weight: 800; transition: background .2s,border-color .2s,transform .2s; }
+.site-footer-social a:hover { transform: translateY(-2px); border-color: #81c4d6; background: #ffffff18; }
+.site-footer-nav,
+.site-footer-contact { display: flex; flex-direction: column; align-items: flex-start; gap: 11px; }
+.site-footer-nav h2,
+.site-footer-contact h2 { margin: 5px 0 7px; color: #fff; font-size: .92rem; }
+.site-footer-nav a,
+.site-footer-contact a { display: flex; align-items: flex-start; gap: 10px; color: #c4d7df; font-size: .79rem; line-height: 1.8; transition: color .18s; }
+.site-footer-nav a:hover,
+.site-footer-contact a:hover { color: #fff; }
+.site-footer-contact a>span:first-child { width: 20px; flex: 0 0 20px; color: #ef9da1; font-size: 1rem; text-align: center; }
+.site-footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 14px; max-width: 1320px; margin: 0 auto; padding: 17px clamp(24px,5vw,60px); border-top: 1px solid #ffffff24; color: #a9c1cb; font-size: .72rem; }
+.site-footer-bottom a { color: #e5f0f4; }
+.selector-footer { color: #c4d7df; }
+@media (max-width: 760px) {
+  .menu-btn,
+  .hc-menu-toggle { display: grid !important; }
+}
+@media (max-width: 700px) {
+  .site-footer-main { grid-template-columns: 1fr 1fr; gap: 34px 22px; padding: 42px 22px 34px; }
+  .site-footer-brand { grid-column: 1/-1; }
+  .site-footer-bottom { align-items: flex-start; flex-direction: column; padding: 16px 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .menu-btn,.hc-menu-toggle,.menu-symbol,.site-footer-social a { transition: none; } }
+
+.contact-fab { transition: opacity .2s ease, transform .2s ease; }
+.contact-fab.is-footer-visible { opacity: 0 !important; transform: translateY(12px); pointer-events: none; }
+.contact-fab.is-footer-visible { visibility: hidden; }

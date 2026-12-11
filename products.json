@@ -1,10 +1,99 @@
 [
-  {"slug":"ax-500","name":"جهاز تخدير AX-500","category":"غرف العمليات","description":"نظام تخدير مزوّد بعدد 2 فلوتيك، مناسب لتجهيز بيئات الجراحة الحديثة.","image":"New folder/Anesthesia Machine AX-500.jfif","specs":"الموديل: AX-500 | صناعة صينية | فلو تيك إنجليزي"},
-  {"slug":"ssi-600h","name":"ترابيزة عمليات هيدروليك SSI-600H","category":"غرف العمليات","description":"طاولة عمليات من الستانلس ستيل توفر تعديلات وضعية دقيقة وآمنة أثناء الجراحة.","image":"New folder/operating table.jfif","specs":"حمولة حتى 200 كجم | ارتفاع 720-1030 مم | طاقة 24V DC"},
-  {"slug":"nova-6","name":"كشاف عمليات NOVA 6","category":"غرف العمليات","description":"إضاءة جراحية سقفية LED تمنح ضوءاً طبيعياً ورؤية واضحة لمجال العملية.","image":"New folder/light.jfif","specs":"شدة 150,000 لوكس | 48 LED | عمر يتجاوز 50,000 ساعة"},
-  {"slug":"h8","name":"مونيتور وظائف حيوية H8","category":"العناية الحرجة","description":"شاشة لمس لمتابعة المؤشرات الحيوية للبالغين والأطفال وحديثي الولادة.","image":"New folder/vital.jfif","specs":"شاشة 12.1 بوصة | ECG وNIBP وSpO2 وEtCO2"},
-  {"slug":"northern-v6","name":"جهاز تنفس Northern V6","category":"العناية الحرجة","description":"جهاز تنفس توربيني للعناية الحرجة يدعم أنماط تهوية متعددة للمرضى من مختلف الأعمار.","image":"New folder/v6.jfif","specs":"شاشة لمس 15.6 بوصة | حجم مد 2-2000 مل | بطاريتان حتى 5 ساعات"},
-  {"slug":"suction-5l","name":"جهاز شفط 5 لتر","category":"العناية الحرجة","description":"وحدة شفط عملية وموثوقة لدعم إجراءات الرعاية الطبية اليومية.","image":"New folder/suction.jfif","specs":"سعة 5 لترات | Freedom"},
-  {"slug":"b-800","name":"حضانة أطفال B-800","category":"رعاية حديثي الولادة","description":"حضانة لتوفير بيئة حرارية مستقرة وآمنة لدعم الرضع وحديثي الولادة.","image":"New folder/infant.jfif","specs":"تحكم حراري 20-37°C | إنذارات للحرارة والمروحة والحساس"},
-  {"slug":"bilisphere","name":"وحدة العلاج الضوئي Bilisphere","category":"رعاية حديثي الولادة","description":"وحدة علاج ضوئي مكثف للأطفال حديثي الولادة مزوّدة بمؤقت وحساس حرارة.","image":"New folder/photo.jfif","specs":"16 لمبة | مؤقت جلسة | شاشة حرارة ووحدة تبريد"}
+  {
+    "slug": "ax-500",
+    "name": "جهاز تخدير AX-500",
+    "categories": [
+      "operating-rooms"
+    ],
+    "subcategory": "anesthesia-machines",
+    "price": 185000,
+    "description": "نظام تخدير متطور مزوّد بعدد 2 فلوتيك متقدم، لتجهيز غرف العمليات الجراحية الحديثة بكفاءة وأمان عاليين.",
+    "image": "images/hospital/anesthesia-new.webp",
+    "specs": "الموديل: AX-500 | صناعة صينية | فلو تيك إنجليزي | شاشة مراقبة متكاملة"
+  },
+  {
+    "slug": "ssi-600h",
+    "name": "ترابيزة عمليات هيدروليك SSI-600H",
+    "categories": [
+      "operating-rooms"
+    ],
+    "subcategory": "operating-tables",
+    "price": 120000,
+    "description": "طاولة جراحة هيدروليكية من الستانلس ستيل توفر مرونة وتعديلات وضعية دقيقة وآمنة أثناء مختلف التدخلات الجراحية.",
+    "image": "images/hospital/operating-table-new.webp",
+    "specs": "حمولة حتى 200 كجم | ارتفاع 720-1030 مم | طاقة 24V DC | حركات متعددة الاتجاهات"
+  },
+  {
+    "slug": "nova-6",
+    "name": "كشاف عمليات NOVA 6",
+    "categories": [
+      "operating-rooms"
+    ],
+    "subcategory": "surgical-lights",
+    "price": 65000,
+    "description": "إضاءة جراحية سقفية LED نقية توفر ضوءاً بارداً ومجال رؤية عميق وبدون ظلال في موقع الجراحة.",
+    "image": "images/hospital/surgical-light-new.webp",
+    "specs": "شدة 150,000 لوكس | 48 LED | عمر يتجاوز 50,000 ساعة | تحكم رقمي في السطوع"
+  },
+  {
+    "slug": "h8",
+    "name": "مونيتور وظائف حيوية H8",
+    "categories": [
+      "critical-care"
+    ],
+    "subcategory": "patient-monitors",
+    "price": 42000,
+    "description": "شاشة مراقبة لمسية متعددة المعايير لمتابعة العلامات الحيوية للبالغين والأطفال وحديثي الولادة بدقة فورية.",
+    "image": "images/hospital/patient-monitor-new.webp",
+    "specs": "شاشة 12.1 بوصة عالية الدقة | قياس ECG وNIBP وSpO2 وEtCO2 ودرجة الحرارة"
+  },
+  {
+    "slug": "northern-v6",
+    "name": "جهاز تنفس Northern V6",
+    "categories": [
+      "critical-care"
+    ],
+    "subcategory": "ventilators",
+    "price": 210000,
+    "description": "جهاز تنفس صناعي توربيني فائق الأداء للعناية الحرجة يدعم أنماط التهوية التداخلية وغير التداخلية لجميع الأعمار.",
+    "image": "images/hospital/ventilator-new.webp",
+    "specs": "شاشة لمس 15.6 بوصة | حجم مد 2-2000 مل | بطاريتان حتى 5 ساعات | توربين هادئ عالي الكفاءة"
+  },
+  {
+    "slug": "suction-5l",
+    "name": "جهاز شفط 5 لتر",
+    "categories": [
+      "operating-rooms",
+      "critical-care"
+    ],
+    "subcategory": "suction-units",
+    "price": 18500,
+    "description": "وحدة شفط طبية جراحية كهربائية عالية القدرة وموثوقة لدعم غرف العمليات ووحدات الطوارئ والرعاية المركزة.",
+    "image": "images/hospital/suction-unit-new.webp",
+    "specs": "سعة إجمالية 5 لترات | Freedom | مضخة خالية من الزيت | فلتر حماية بكتيري مضاد للفيضان"
+  },
+  {
+    "slug": "b-800",
+    "name": "حضانة أطفال B-800",
+    "categories": [
+      "neonatal-care"
+    ],
+    "subcategory": "incubators",
+    "price": 95000,
+    "description": "حضانة حديثي ولادة متكاملة تضمن بيئة حرارية ورطوبة مستقرة ومتحكم بها لحماية ودعم الأطفال المبتسرين.",
+    "image": "images/hospital/incubator-new.webp",
+    "specs": "تحكم حراري دقيق 20-37°C | إنذارات ذكية للحرارة والمروحة والحساسات | نظام ترطيب آمن"
+  },
+  {
+    "slug": "bilisphere",
+    "name": "وحدة العلاج الضوئي Bilisphere",
+    "categories": [
+      "neonatal-care"
+    ],
+    "subcategory": "phototherapy-units",
+    "price": 48000,
+    "description": "وحدة علاج ضوئي مكثف بزاوية 360 درجة لعلاج الصفراء لدى الأطفال حديثي الولادة بأمان وكفاءة سريرية عالية.",
+    "image": "images/hospital/phototherapy-new.webp",
+    "specs": "16 لمبة علاج ضوئي متخصصة | مؤقت زمني للجلسة | شاشة قياس الحرارة ووحدة تبريد مدمجة"
+  }
 ]

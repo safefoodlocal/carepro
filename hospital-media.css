@@ -1,0 +1,27 @@
+.hospital-hero { grid-template-columns:1fr 1fr; gap:clamp(40px,7vw,95px); }
+.hero-art.hospital-art { position:relative; width:100%; height:clamp(300px,35vw,440px); min-height:0; overflow:hidden; border:7px solid #fff; box-shadow:0 22px 55px #173f5225; }
+.hero-art.hospital-art>img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.hero-art.hospital-art:before { inset:18px; border-radius:inherit; border-color:#ffffff66; }
+.hero-art.hospital-art:after { inset:44px; border-color:#ffffff3b; }
+.hero-art.hospital-art>span { z-index:1; justify-items:start; align-items:start; padding:26px; color:#fff; font-size:3rem; text-shadow:0 4px 15px #061b2b99; }
+.hero-art.hospital-art>i,.hero-art.hospital-art>em { z-index:1; }
+.hospital-story { position:relative; display:grid; grid-template-columns:.75fr 1.25fr; align-items:center; gap:clamp(30px,7vw,85px); overflow:hidden; background:#f2f7f8; }
+.hospital-story-copy { position:relative; z-index:1; }
+.hospital-story-copy h2 { margin:0 0 14px; color:#19597c; font-size:clamp(1.75rem,3.3vw,2.7rem); line-height:1.4; letter-spacing:-.035em; }
+.hospital-story-copy>p:not(.eyebrow) { max-width:500px; margin:0 0 22px; color:#607982; font-size:.88rem; line-height:2; }
+.hospital-story-image { position:relative; z-index:1; margin:0; aspect-ratio:1.55; overflow:hidden; box-shadow:0 18px 42px #1939461e; }
+.hospital-story-image img { display:block; width:100%; height:100%; object-fit:cover; }
+.hospital-story-orb { position:absolute; z-index:0; right:-70px; bottom:-180px; width:380px; height:380px; border:1px solid #5291b054; border-radius:47% 53% 61% 39% / 52% 43% 57% 48%; box-shadow:0 0 0 35px #5291b012,0 0 0 70px #5291b00b; }
+.hospital-hero .hero-art { animation: hospital-float-in .8s cubic-bezier(.2,.75,.25,1) both; }
+@keyframes hospital-float-in { from { opacity:0; transform:translateY(20px) scale(.98); } to { opacity:1; transform:translateY(0) scale(1); } }
+@media(max-width:760px) { .hospital-story { grid-template-columns:1fr; } .hospital-story-image { grid-row:1; aspect-ratio:1.25; } .hero-art.hospital-art { width:min(100%,500px); height:270px; } }
+@media(prefers-reduced-motion:reduce) { .hospital-hero .hero-art { animation:none; } }
+.logo i,.footer-brand .logo i { background:#fff url('/images/site/carepro-mark.webp') center/contain no-repeat!important; }
+.scroll-progress { position:fixed; z-index:100; inset:0 auto auto 0; width:100%; height:3px; background:#c92229; transform:scaleX(0); transform-origin:right center; }
+html.has-motion .reveal-on-scroll { opacity:0; transform:translateY(22px); transition:opacity .65s ease,transform .65s cubic-bezier(.2,.72,.25,1); transition-delay:var(--reveal-delay,0ms); }
+html.has-motion .reveal-on-scroll.is-visible { opacity:1; transform:translateY(0); }
+@media(prefers-reduced-motion:reduce) { html.has-motion .reveal-on-scroll { opacity:1; transform:none; transition:none; } .scroll-progress { display:none; } }
+.hero-art.hospital-art { display:block!important; }
+/* Keep hospital photography in the Care Pro cool blue palette. */
+.hospital-hero .hero-art.hospital-art > img,
+.hospital-story-image img { filter:saturate(.82) contrast(.98); }

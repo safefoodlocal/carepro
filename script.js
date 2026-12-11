@@ -64,8 +64,8 @@ if (!document.querySelector('link[href="/brand-polish.css"]')) {
 if (!document.querySelector('link[rel~="icon"]')) {
   const favicon = document.createElement('link');
   favicon.rel = 'icon';
-  favicon.type = 'image/png';
-  favicon.href = '/new%20logo.png';
+  favicon.type = 'image/webp';
+  favicon.href = '/images/site/carepro-mark.webp';
   document.head.append(favicon);
 }
 document.documentElement.dir = 'rtl';
@@ -100,6 +100,13 @@ const applyMotion = (scope = document) => {
 };
 applyMotion();
 
+document.addEventListener('click', (event) => {
+  const wishlistButton = event.target.closest('[data-wishlist]');
+  if (!wishlistButton) return;
+  const isActive = wishlistButton.classList.toggle('active');
+  wishlistButton.setAttribute('aria-pressed', String(isActive));
+});
+
 const additionalPhone = '+20 10 07600461';
 document.querySelectorAll('.footer-details').forEach((details) => {
   if (details.querySelector('[href="tel:+201007600461"]')) return;
@@ -129,13 +136,6 @@ entryGate?.querySelector('[data-enter-hospital]')?.addEventListener('click', () 
     resetToTop();
   }, 400);
 });
-const homeCareOption = entryGate?.querySelector('.gate-home');
-if (homeCareOption) {
-  homeCareOption.disabled = false;
-  homeCareOption.removeAttribute('aria-disabled');
-  homeCareOption.addEventListener('click', () => window.open('https://careproco.store', '_blank', 'noopener'));
-}
-
 const menu = document.querySelector('.menu-btn');
 const links = document.querySelector('.nav-links');
 if (menu && links) {
@@ -164,16 +164,58 @@ if (menu && links) {
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeDrawer(); });
 }
 
+function formatPrice(price) {
+  const amount = Number(price);
+  if (!Number.isFinite(amount)) return '';
+  return amount.toLocaleString('en-US', {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2
+  });
+}
+
 function productCard(product, index) {
   const visual = product.image
-    ? `<img loading="lazy" src="/${encodeURI(product.image)}" alt="${product.name}">`
-    : `<span aria-hidden="true">${icons[index % icons.length]}</span>`;
-  return `<a class="product-link" href="/products/${product.slug}/" aria-label="عرض تفاصيل ${product.name}"><article class="product-card"><div class="product-img">${visual}</div><div class="product-body"><span class="category">${product.category}</span><h3>${product.name}</h3><p>${product.description}</p>${product.specs ? `<div class="specs">${product.specs}</div>` : ''}</div></article></a>`;
+    ? `<img loading="lazy" src="/${encodeURI(product.image)}" alt="${product.name}" class="product-photo">`
+    : `<span class="product-photo-fallback" aria-hidden="true">${icons[(index || 0) % icons.length]}</span>`;
+  const subcategoryDisplay = product.subcategoryInfo?.name || product.subcategory || 'معدات طبية';
+  const whatsappContactUrl = 'https://api.whatsapp.com/send/?phone=201007600461&text&type=phone_number&app_absent=0';
+
+  return `
+    <article class="ecom-card" data-slug="${product.slug}">
+      <div class="card-media">
+        <a class="card-media__link" href="/products/${product.slug}/" aria-label="عرض تفاصيل ${product.name}">
+          ${visual}
+        </a>
+        <span class="card-tag">${subcategoryDisplay}</span>
+        <button class="wishlist-btn" type="button" aria-label="إضافة ${product.name} إلى المفضلة" aria-pressed="false" data-wishlist>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="heart-icon" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title"><a href="/products/${product.slug}/">${product.name}</a></h3>
+        <p class="card-desc">${product.description}</p>
+        <div class="card-action-bar">
+          <a class="btn order-btn" href="${whatsappContactUrl}" target="_blank" rel="noopener" aria-label="تواصل معنا للاستفسار عن ${product.name}">
+            <span>تواصل للاستفسار</span>
+            <b aria-hidden="true">←</b>
+          </a>
+        </div>
+      </div>
+    </article>
+  `;
 }
 
 async function getProducts() {
-  const response = await fetch('/products.json?v=2', { cache: 'no-store' });
+  const response = await fetch('/products.json?v=4', { cache: 'no-store' });
   if (!response.ok) throw new Error('Unable to load products');
+  return response.json();
+}
+
+async function getCategories() {
+  const response = await fetch('/categories.json?v=1', { cache: 'no-store' });
+  if (!response.ok) throw new Error('Unable to load categories');
   return response.json();
 }
 
@@ -182,16 +224,75 @@ async function loadProducts() {
   const featured = document.querySelector('.featured-grid');
   if (!grid && !featured) return;
   try {
-    const products = await getProducts();
+    const [productsData, categoriesData] = await Promise.all([getProducts(), getCategories()]);
+
+    // Map subcategory IDs to display info from categories.json
+    const subcategoryMap = new Map();
+    categoriesData.categories.forEach(cat => {
+      cat.subcategories.forEach(sub => {
+        subcategoryMap.set(sub.id, {
+          name: sub.name,
+          description: sub.description,
+          categoryId: cat.id,
+          categoryName: cat.name,
+          categoryTagline: cat.tagline,
+          categoryDesc: cat.description,
+          order: sub.order
+        });
+      });
+    });
+
+    // Normalize products: ensure subcategory is present and categories array exists
+    const products = productsData.map((product, idx) => ({
+      ...product,
+      categories: Array.isArray(product.categories) ? product.categories : (product.category ? [product.category] : []),
+      subcategory: product.subcategory || 'general',
+      subcategoryInfo: subcategoryMap.get(product.subcategory) || {
+        name: product.subcategory || 'أجهزة ومعدات تخصصية',
+        description: '',
+        order: 999
+      }
+    }));
+
     if (grid) {
-      grid.innerHTML = products.map(productCard).join('');
+      // Iterate over categories from categories.json (ordered by order field)
+      const sortedCategories = [...categoriesData.categories].sort((a, b) => (a.order || 0) - (b.order || 0));
+
+      let html = '';
+      for (const cat of sortedCategories) {
+        // Filter products that belong to this category
+        const catProducts = products.filter(p => p.categories.includes(cat.id));
+        if (catProducts.length === 0) continue;
+
+        html += `
+          <section class="product-category-section" id="${cat.id}" data-product-count="${catProducts.length}">
+            <div class="category-section-header">
+              <div class="category-heading-row">
+                <h2>${cat.name}</h2>
+                <span class="category-product-count">${catProducts.length} ${catProducts.length === 1 ? 'منتج' : 'منتجات'}</span>
+              </div>
+              <p class="category-section-desc">${cat.description}</p>
+            </div>
+            <div class="ecom-grid category-products">
+              ${catProducts.map((prod, idx) => productCard(prod, idx)).join('')}
+            </div>
+          </section>
+        `;
+      }
+
+      grid.innerHTML = html;
       applyMotion(grid);
+      if (location.hash) {
+        const targetId = decodeURIComponent(location.hash.slice(1));
+        requestAnimationFrame(() => document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      }
     }
     if (featured) {
-      featured.innerHTML = products.slice(0, 4).map(productCard).join('');
+      featured.innerHTML = products.slice(0, 4).map((p, idx) => productCard(p, idx)).join('');
       applyMotion(featured);
     }
-  } catch {
+  } catch (err) {
+    console.error(err);
     [grid, featured].filter(Boolean).forEach((element) => {
       element.innerHTML = '<p class="load-error">تعذّر تحميل المنتجات حالياً.</p>';
     });
@@ -204,11 +305,31 @@ async function loadProductDetail() {
   const slug = detailPage.dataset.productDetail;
   const main = document.querySelector('.detail-page');
   try {
-    const products = await getProducts();
+    const [products, categoriesData] = await Promise.all([getProducts(), getCategories()]);
     const product = products.find((item) => item.slug === slug);
     if (!product) throw new Error('Product not found');
+
+    // Build subcategory map for breadcrumb
+    const subcategoryMap = new Map();
+    categoriesData.categories.forEach(cat => {
+      cat.subcategories.forEach(sub => {
+        subcategoryMap.set(sub.id, { name: sub.name, categoryName: cat.name, categoryId: cat.id });
+      });
+    });
+
+    const subcatInfo = subcategoryMap.get(product.subcategory) || { name: product.subcategory, categoryName: 'منتجات', categoryId: '' };
+    const breadcrumb = `<nav class="product-breadcrumb" aria-label="مسار التنقل">
+      <a href="/products/"><span aria-hidden="true">← </span> العودة إلى المنتجات</a>
+      <span aria-hidden="true"> / </span>
+      <a href="/products/#${subcatInfo.categoryId}">${subcatInfo.categoryName}</a>
+      <span aria-hidden="true"> / </span>
+      <span>${subcatInfo.name}</span>
+    </nav>`;
+
     const specs = product.specs.split('|').map((spec) => `<li>${spec.trim()}</li>`).join('');
-    main.innerHTML = `<a class="product-breadcrumb" href="/products/">← العودة إلى المنتجات</a><article class="product-detail"><div class="detail-image"><img src="/${encodeURI(product.image)}" alt="${product.name}"></div><div class="detail-copy"><span class="category">${product.category}</span><h1>${product.name}</h1><p>${product.description}</p><ul class="spec-list">${specs}</ul><a class="btn order-btn" href="${whatsappUrl}" target="_blank" rel="noopener">اطلب الآن عبر واتساب <b aria-hidden="true">←</b></a></div></article>`;
+    const whatsappContactUrl = 'https://api.whatsapp.com/send/?phone=201007600461&text&type=phone_number&app_absent=0';
+
+    main.innerHTML = `${breadcrumb}<article class="product-detail"><div class="detail-image"><img src="/${encodeURI(product.image)}" alt="${product.name}"></div><div class="detail-copy"><span class="category">${subcatInfo.categoryName} / ${subcatInfo.name}</span><h1>${product.name}</h1><p>${product.description}</p><ul class="spec-list">${specs}</ul><a class="btn order-btn" href="${whatsappContactUrl}" target="_blank" rel="noopener" aria-label="تواصل معنا للاستفسار عن ${product.name}"><span>تواصل للاستفسار</span><b aria-hidden="true">←</b></a></div></article>`;
     document.title = `Care Pro | ${product.name}`;
   } catch {
     main.innerHTML = '<p class="load-error">تعذّر العثور على هذا المنتج. <a href="/products/">العودة إلى المنتجات</a></p>';
@@ -217,6 +338,8 @@ async function loadProductDetail() {
 
 loadProducts();
 loadProductDetail();
+
+// Trust slider marquee is now CSS-only - no JS needed
 
 if (!document.querySelector('[data-contact-fab]')) {
   document.body.insertAdjacentHTML('beforeend', '<div class="contact-fab" data-contact-fab><button class="fab-main" type="button" aria-expanded="false" aria-controls="fab-actions"><span>تواصل معنا</span><b aria-hidden="true">＋</b></button><div class="fab-actions" id="fab-actions"><a class="fab-action fab-call" href="tel:01050861901"><span>01050861901</span><b aria-hidden="true">☎</b></a><a class="fab-action fab-whatsapp" href="https://wa.me/201007600461" target="_blank" rel="noopener"><span>01050861901</span><b aria-hidden="true">◔</b></a><a class="fab-action fab-email" href="mailto:careproco@gmail.com"><span>careproco@gmail.com</span><b aria-hidden="true">✉</b></a></div></div>');
@@ -236,6 +359,20 @@ if (contactFab) {
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') setFabState(false);
   });
+  const footer = document.querySelector('footer');
+  if (footer) {
+    const updateFooterFab = () => {
+      const bounds = footer.getBoundingClientRect();
+      contactFab.classList.toggle('is-footer-visible', bounds.top < window.innerHeight && bounds.bottom > 0);
+    };
+    updateFooterFab();
+    window.addEventListener('scroll', updateFooterFab, { passive: true });
+    window.addEventListener('resize', updateFooterFab);
+    const productGrid = document.querySelector('.product-grid');
+    if (productGrid && 'MutationObserver' in window) {
+      new MutationObserver(() => requestAnimationFrame(updateFooterFab)).observe(productGrid, { childList: true });
+    }
+  }
 }
 
 document.querySelectorAll('[data-counter]').forEach((counter) => {

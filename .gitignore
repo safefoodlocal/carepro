@@ -1,0 +1,31 @@
+# Environment variables with sensitive data
+.env
+
+# Google OAuth credentials
+credentials.json
+token.json
+
+# SQLite database
+email_tracker.db
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# Streamlit
+.streamlit/
+
+# Excel files with contact data
+*.xlsx
+*.xls
+
+# OS files
+.DS_Store
+Thumbs.db

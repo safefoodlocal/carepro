@@ -1,0 +1,97 @@
+{
+  "categories": [
+    {
+      "id": "operating-rooms",
+      "name": "غرف العمليات",
+      "tagline": "تجهيزات جراحية",
+      "description": "تجهيزات متكاملة لغرف العمليات الجراحية وفق أعلى معايير الأمان والدقة.",
+      "image": "images/hospital/operating-table-new.webp",
+      "order": 10,
+      "subcategories": [
+        {
+          "id": "anesthesia-machines",
+          "name": "أجهزة التخدير",
+          "description": "أنظمة تخدير متطورة لغرف العمليات الحديثة.",
+          "image": "images/hospital/anesthesia-new.webp",
+          "order": 10
+        },
+        {
+          "id": "operating-tables",
+          "name": "ترابيزات العمليات",
+          "description": "طاولات جراحة هيدروليكية ومرنة لمختلف التدخلات الجراحية.",
+          "image": "images/hospital/operating-table-new.webp",
+          "order": 20
+        },
+        {
+          "id": "surgical-lights",
+          "name": "كشافات العمليات",
+          "description": "إضاءة جراحية سقفية LED نقية بدون ظلال.",
+          "image": "images/hospital/surgical-light-new.webp",
+          "order": 30
+        },
+        {
+          "id": "suction-units",
+          "name": "أجهزة الشفط",
+          "description": "وحدات شفط جراحية عالية القدرة لغرف العمليات.",
+          "image": "images/hospital/suction-unit-new.webp",
+          "order": 40
+        }
+      ]
+    },
+    {
+      "id": "critical-care",
+      "name": "العناية الحرجة",
+      "tagline": "رعاية مركزة",
+      "description": "حلول دقيقة للمراقبة المستمرة والدعم التنفسي والجراحي للحالات الحرجة.",
+      "image": "images/hospital/ventilator-new.webp",
+      "order": 20,
+      "subcategories": [
+        {
+          "id": "patient-monitors",
+          "name": "مونيتور وظائف حيوية",
+          "description": "شاشات مراقبة متعددة المعايير للمرضى البالغين والأطفال.",
+          "image": "images/hospital/patient-monitor-new.webp",
+          "order": 10
+        },
+        {
+          "id": "ventilators",
+          "name": "أجهزة تنفس",
+          "description": "أجهزة تنفس صناعي توربينية للعناية الحرجة.",
+          "image": "images/hospital/ventilator-new.webp",
+          "order": 20
+        },
+        {
+          "id": "suction-units",
+          "name": "أجهزة الشفط",
+          "description": "وحدات شفط طبية لوحدات الطوارئ والرعاية المركزة.",
+          "image": "images/hospital/suction-unit-new.webp",
+          "order": 30
+        }
+      ]
+    },
+    {
+      "id": "neonatal-care",
+      "name": "رعاية حديثي الولادة",
+      "tagline": "حضانة ورعاية",
+      "description": "حضانات متقدمة وأنظمة علاج ضوئي متخصصة لدعم المواليد والأطفال المبتسرين.",
+      "image": "images/hospital/incubator-new.webp",
+      "order": 30,
+      "subcategories": [
+        {
+          "id": "incubators",
+          "name": "الحضانات",
+          "description": "حضانات أطفال ذكية مع تحكم حراري دقيق.",
+          "image": "images/hospital/incubator-new.webp",
+          "order": 10
+        },
+        {
+          "id": "phototherapy-units",
+          "name": "وحدات العلاج الضوئي",
+          "description": "أجهزة علاج ضوئي مكثف لعلاج الصفراء لدى المواليد.",
+          "image": "images/hospital/phototherapy-new.webp",
+          "order": 20
+        }
+      ]
+    }
+  ]
+}
