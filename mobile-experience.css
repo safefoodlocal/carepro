@@ -23,6 +23,19 @@
 }
 
 @media (max-width: 760px) {
+  /* Keep the first screen sharp while the page and images load. */
+  .motion-reveal, .motion-reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  .hero.hospital-hero, .hero.hospital-hero h1, .hero.hospital-hero p,
+  .hero.hospital-hero .btn, .hero.hospital-hero .hero-art,
+  .home-care-page .hc-hero h1 {
+    animation: none !important;
+    filter: none !important;
+  }
   :root { --phone-gutter: clamp(16px, 5vw, 28px); }
   html { scroll-padding-top: 82px; }
   body { overflow-x: clip; }
@@ -193,4 +206,293 @@
 
 @media (prefers-reduced-motion: reduce) {
   .mobile-menu-layer, .mobile-drawer, .selector-choice > img { animation: none !important; transition: none !important; }
+}
+
+/* A photographic layout for small screens. */
+@media (max-width: 760px) {
+  :root {
+    --phone-gutter: clamp(18px, 5.2vw, 32px);
+    --phone-ink: #153c50;
+    --phone-muted: #526b76;
+    --phone-paper: #f2f7f8;
+  }
+  .section-selector-page, .home-care-page, body:has(.hospital-hero) {
+    background: var(--phone-paper);
+    color: var(--phone-ink);
+  }
+  .selector-topline, .home-care-page .hc-announcement { display: none; }
+  .selector-header, .home-care-page .hc-header, body:has(.hospital-hero) .navbar {
+    min-height: 68px;
+    background: #fff;
+    border-bottom: 1px solid #dce7eb;
+    box-shadow: 0 3px 18px #173f5209;
+  }
+  .selector-header { padding-block: 10px; }
+  .selector-brand { font-size: 1.15rem; }
+  .selector-brand small { font-size: .7rem; }
+  .selector-logo { width: 42px; height: 42px; border-radius: 13px; }
+  .selector-location {
+    padding: 5px 10px;
+    border: 1px solid #dce7eb;
+    border-radius: 20px;
+    color: var(--phone-muted);
+    font-size: .72rem;
+  }
+  .section-selector-page .selector-hero {
+    padding: 26px var(--phone-gutter) 30px;
+    background: radial-gradient(ellipse at 0 0, #d9ebef 0, transparent 48%);
+  }
+  .section-selector-page .selector-intro { margin-bottom: 22px; }
+  .section-selector-page .selector-eyebrow {
+    margin-bottom: 8px;
+    font-size: .8rem;
+    color: #a9242e;
+  }
+  .section-selector-page .selector-intro h1 {
+    color: var(--phone-ink);
+    font-size: clamp(2rem, 8.5vw, 3.1rem);
+    line-height: 1.3;
+    letter-spacing: -.035em;
+  }
+  .section-selector-page .selector-intro h1 em { color: #327b91; }
+  .section-selector-page .selector-intro > p:last-child {
+    margin-top: 9px;
+    font-size: .94rem;
+    line-height: 1.8;
+    color: var(--phone-muted);
+  }
+  .section-selector-page .selector-morph { display: none; }
+  .section-selector-page .selector-choices { gap: 13px; }
+  .section-selector-page .selector-choice {
+    min-height: clamp(180px, 49vw, 290px);
+    border-radius: 20px;
+    box-shadow: 0 8px 22px #183e511c;
+  }
+  .section-selector-page .selector-choice > img { object-position: center 42%; }
+  .section-selector-page .choice-shade {
+    background: linear-gradient(90deg, #102d4210 0%, #102d4230 40%, #102d42b8 100%),
+      linear-gradient(0deg, #102d42dc 0%, transparent 78%);
+  }
+  .section-selector-page .choice-index {
+    margin: 13px 16px;
+    padding: 5px 9px;
+    background: #102d426b;
+    border: 1px solid #ffffff55;
+    border-radius: 20px;
+    font-size: .68rem;
+  }
+  .section-selector-page .choice-copy {
+    position: relative;
+    gap: 2px;
+    padding: 0 17px 17px;
+    padding-inline-end: 62px;
+  }
+  .section-selector-page .choice-copy small { font-size: .76rem; color: #e4f1f4; }
+  .section-selector-page .choice-copy strong { font-size: clamp(1.45rem, 6vw, 2rem); }
+  .section-selector-page .choice-action {
+    position: absolute;
+    inset-inline-end: 17px;
+    bottom: 21px;
+    width: 38px;
+    height: 38px;
+    min-height: 38px;
+    padding: 0;
+    margin: 0;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 0;
+    background: #fff;
+    border: 0;
+  }
+  .section-selector-page .choice-action b { color: var(--phone-ink); font-size: 1.2rem; }
+  .section-selector-page .choice-orb { display: none; }
+  .section-selector-page .selector-note {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 16px;
+    align-items: center;
+  }
+  .section-selector-page .selector-note strong { font-size: .9rem; }
+  .section-selector-page .selector-note small { font-size: .78rem; }
+  .section-selector-page .selector-note > a { padding: 0; width: auto; min-height: 40px; }
+  .section-selector-page .selector-footer { font-size: .78rem; color: var(--phone-muted); }
+
+  .home-care-page .hc-hero, .hero.hospital-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px var(--phone-gutter) 30px;
+    background: linear-gradient(180deg,#e4f0f3 0%,var(--phone-paper) 80%);
+    text-align: start;
+  }
+  .home-care-page .hc-hero .hc-hero-visual,
+  .hero.hospital-hero .hero-art.hospital-art {
+    order: -1;
+    position: relative;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    aspect-ratio: 1.65;
+    margin: 0 0 22px;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 20px;
+    box-shadow: 0 10px 24px #173f521c;
+  }
+  .home-care-page .hc-hero-visual > img,
+  .hero.hospital-hero .hero-art.hospital-art > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: center 40%;
+  }
+  .home-care-page .hc-hero-visual::before,
+  .home-care-page .hc-hero-visual figcaption,
+  .hero.hospital-hero .hero-art.hospital-art::before,
+  .hero.hospital-hero .hero-art.hospital-art::after,
+  .hero.hospital-hero .hero-art.hospital-art > span,
+  .hero.hospital-hero .hero-art.hospital-art > i,
+  .hero.hospital-hero .hero-art.hospital-art > em { display: none; }
+  .home-care-page .hc-hero h1, .hero.hospital-hero h1 {
+    color: var(--phone-ink);
+    font-size: clamp(2.05rem, 8.5vw, 3.1rem);
+    line-height: 1.3;
+    letter-spacing: -.035em;
+    margin: 0 0 10px;
+  }
+  .home-care-page .hc-hero .hc-eyebrow, .hero.hospital-hero .eyebrow {
+    color: #a9242e;
+    font-size: .8rem;
+    letter-spacing: 0;
+    margin: 0 0 6px;
+  }
+  .home-care-page .hc-hero .hc-lead, .hero.hospital-hero p:not(.eyebrow) {
+    color: var(--phone-muted);
+    font-size: .96rem;
+    line-height: 1.85;
+    margin: 0 0 16px;
+  }
+  .home-care-page .hc-hero-actions { margin-top: 4px; gap: 9px; }
+  .home-care-page .hc-hero-actions .hc-button, .hero.hospital-hero .btn {
+    min-height: 48px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: .9rem;
+  }
+  .home-care-page .hc-stats {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 0;
+    margin-top: 20px;
+    padding: 13px 0;
+    border-block: 1px solid #d4e3e8;
+  }
+  .home-care-page .hc-stats div { padding-inline: 10px; }
+  .home-care-page .hc-stats div + div { border-inline-start: 1px solid #d4e3e8; }
+  .home-care-page .hc-stats strong { font-size: 1.35rem; color: var(--phone-ink); }
+  .home-care-page .hc-stats span { font-size: .74rem; color: var(--phone-muted); }
+  .home-care-page .hc-section-heading, .section-head { margin-bottom: 18px; }
+  .home-care-page .hc-section-heading h2, .section-head h2, .centered-heading h2 {
+    color: var(--phone-ink);
+    font-size: clamp(1.65rem, 6.8vw, 2.3rem);
+    line-height: 1.4;
+  }
+  .home-care-page .hc-section-heading > p, .section-head > p {
+    color: var(--phone-muted);
+    font-size: .92rem;
+    line-height: 1.8;
+    margin-top: 7px;
+  }
+  .home-care-page .hc-category-grid, body:has(.hospital-hero) .category-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+  }
+  .home-care-page .hc-category-card, body:has(.hospital-hero) .category-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #dce7eb;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 5px 14px #183e510d;
+  }
+  .home-care-page .hc-category-card img, body:has(.hospital-hero) .category-img-box {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1.25;
+    background: #e9f1f3;
+    overflow: hidden;
+  }
+  body:has(.hospital-hero) .category-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .home-care-page .hc-category-copy, body:has(.hospital-hero) .category-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px;
+  }
+  .home-care-page .hc-category-copy > strong, body:has(.hospital-hero) .category-card h3 {
+    color: var(--phone-ink);
+    font-size: .95rem;
+    line-height: 1.55;
+  }
+  .home-care-page .hc-category-description, body:has(.hospital-hero) .category-card p {
+    color: var(--phone-muted);
+    font-size: .78rem;
+    line-height: 1.65;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .home-care-page .hc-category-action, body:has(.hospital-hero) .category-link-text {
+    margin-top: auto;
+    padding-top: 8px;
+    color: #a9242e;
+    font-size: .75rem;
+    font-weight: 800;
+  }
+  body:has(.hospital-hero) .category-tag { font-size: .68rem; }
+  .home-care-page .hc-product-card {
+    border: 1px solid #dce7eb;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 5px 14px #183e510b;
+  }
+  .home-care-page .hc-product-image { background: #edf3f5; }
+  .home-care-page .hc-product-image img { object-fit: contain; }
+  .home-care-page .hc-product-info { padding: 12px; }
+  .home-care-page .hc-product-info h3 { font-size: .91rem; line-height: 1.55; }
+  .home-care-page .hc-product-price { font-size: .95rem; }
+  .home-care-page .hc-product-open { font-size: .8rem; }
+  .home-care-page .hc-button, .home-care-page .hc-cart-link { border-radius: 11px; }
+  .home-care-page .hc-header .hc-cart-link { font-size: .82rem; }
+  .home-care-page .hc-header .hc-navigation { border-radius: 0 0 16px 16px; }
+  body:has(.hospital-hero) .contact-fab .fab-main {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    justify-content: center;
+    border: 1px solid #ffffff40;
+  }
+  body:has(.hospital-hero) .contact-fab .fab-main span,
+  body:has(.hospital-hero) .contact-fab .fab-main b { display: none; }
+  body:has(.hospital-hero) .contact-fab .fab-main::after {
+    content: "✆";
+    font: 1.5rem/1 Arial,sans-serif;
+  }
+  body:has(.hospital-hero) .contact-fab .fab-main { font-size: 0; }
 }
