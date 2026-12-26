@@ -10,8 +10,6 @@
   const emptyState = document.querySelector('#hc-empty');
   const policyDialog = document.querySelector('#hc-policy-dialog');
   const policyContent = document.querySelector('#hc-policy-content');
-  const menuToggle = document.querySelector('.hc-menu-toggle');
-  const nav = document.querySelector('#hc-navigation');
   const catalogHref = page === 'catalog' ? 'catalog.html' : 'home-care/catalog.html';
   const productHref = page === 'catalog' ? 'product.html' : 'home-care/product.html';
   let catalogData = window.CAREPRO_HOME_CATALOG;
@@ -122,14 +120,6 @@
     }
   }
 
-  menuToggle?.addEventListener('click', () => {
-    const open = nav?.classList.toggle('is-open');
-    menuToggle.setAttribute('aria-expanded', String(Boolean(open)));
-    menuToggle.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة');
-  });
-  nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-    nav.classList.remove('is-open'); menuToggle?.setAttribute('aria-expanded','false');
-  }));
   searchInput?.addEventListener('input', renderCatalog);
   sortSelect?.addEventListener('change', renderCatalog);
   chips?.addEventListener('click', (event) => { const button = event.target.closest('[data-category]'); if (button) activateCategory(button.dataset.category); });

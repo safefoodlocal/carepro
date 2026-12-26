@@ -3,10 +3,6 @@
   const relatedGrid = document.querySelector('#hc-related-grid');
   const catalog = window.CAREPRO_HOME_CATALOG;
   document.querySelectorAll('.hc-year').forEach((item) => item.textContent = new Date().getFullYear());
-  const menuToggle = document.querySelector('.hc-menu-toggle');
-  const nav = document.querySelector('#hc-navigation');
-  menuToggle?.addEventListener('click', () => { const open = nav?.classList.toggle('is-open'); menuToggle.setAttribute('aria-expanded', String(Boolean(open))); });
-  nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => { nav.classList.remove('is-open'); menuToggle?.setAttribute('aria-expanded','false'); }));
   if (!root || !catalog) return;
   const products = catalog.products || [];
   const categories = catalog.categories || [];
