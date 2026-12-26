@@ -3,41 +3,78 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="اختر تجربة Care Pro المناسبة: تجهيزات المستشفيات أو حلول الرعاية المنزلية.">
-  <meta name="theme-color" content="#19597c">
+  <meta name="theme-color" content="#f3f7f6">
+  <meta name="description" content="Care Pro لحلول الرعاية الصحية وتجهيزات المستشفيات والرعاية المنزلية في مصر.">
   <title>Care Pro | حلول الرعاية الصحية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="/section-selector.css">
-<link rel="stylesheet" href="/site-polish.css?rev=20261209b"><link rel="stylesheet" href="/mobile-experience.css?rev=20261227"></head>
-<body class="section-selector-page">
-  <div class="selector-topline"><span>حلول الرعاية الصحية من Care Pro</span><a href="tel:+201050861901">تواصل معنا <b dir="ltr">01050861901</b></a></div>
-  <header class="selector-header"><a class="selector-brand" href="/" aria-label="Care Pro الرئيسية"><span class="selector-logo"><img src="/images/site/carepro-mark.webp" alt=""></span><span>Care Pro<small>رعاية صحية تثق بها</small></span></a><span class="selector-location">القاهرة، مصر</span></header>
-  <main id="main-content">
-    <section class="selector-hero">
-      <div class="selector-intro" data-reveal>
-        <p class="selector-eyebrow"><span></span> اختَر المسار المناسب لك</p>
-        <h1>كل احتياج للرعاية،<br><em>له مكانه المناسب.</em></h1>
-        <p>حلول طبية موثوقة للمنشآت الصحية، وتجهيزات عملية للرعاية في المنزل. ابدأ من القسم الأقرب إلى احتياجك.</p>
+  <link rel="icon" href="/images/site/carepro-mark.webp">
+  <link rel="stylesheet" href="/care-editorial.css?rev=4">
+</head>
+<body class="care-entry">
+  <a class="entry-skip" href="#departments">انتقل إلى الأقسام</a>
+  <header class="entry-header">
+    <div class="entry-header-inner">
+      <a class="entry-brand" href="/" aria-label="Care Pro الرئيسية">
+        <span class="entry-mark"><img src="/images/site/carepro-mark.webp" alt=""></span>
+        <span dir="ltr">Care Pro<small dir="rtl">حلول الرعاية الصحية</small></span>
+      </a>
+      <nav class="entry-nav" aria-label="التنقل الرئيسي">
+        <a href="#departments">الأقسام</a>
+        <a href="/about/">من نحن</a>
+        <a class="entry-contact" href="/contact/">تواصل معنا <span aria-hidden="true">↖</span></a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="entry-hero" aria-labelledby="entry-title">
+      <div class="entry-hero-copy">
+        <p class="entry-kicker"><span aria-hidden="true"></span> Care Pro في مصر</p>
+        <h1 id="entry-title">رعاية أقرب.<br><em>تجهيزات أدق.</em></h1>
+        <p class="entry-description">حلول للتجهيز الطبي والرعاية المنزلية، تجمع بين احتياجات المنشآت الصحية وراحة الأسرة في مكان واحد.</p>
+        <div class="entry-hero-actions">
+          <a class="entry-primary" href="#departments">اختر قسمك <span aria-hidden="true">↓</span></a>
+          <a class="entry-quiet" href="/contact/">تحدث مع فريقنا <span aria-hidden="true">↖</span></a>
+        </div>
       </div>
-      <div class="selector-choices">
-        <a class="selector-choice selector-hospital" href="/hospitals/" data-reveal>
-          <img src="/images/site/hospital-consult.webp" alt="طبيب يستقبل مريضًا في عيادة حديثة" fetchpriority="high">
-          <span class="choice-shade"></span><span class="choice-index">01 <i> / 02</i></span><span class="choice-copy"><small>للمستشفيات والمراكز الطبية</small><strong>تجهيزات المستشفيات</strong><span class="choice-action">ادخل إلى القسم <b aria-hidden="true">←</b></span></span><span class="choice-orb" data-morph aria-hidden="true"></span>
+      <figure class="entry-hero-image">
+        <img src="/images/editorial/clinical-consult.webp" alt="طبيب يناقش الرعاية مع مريضة في عيادة حديثة" fetchpriority="high">
+        <figcaption><span aria-hidden="true"></span> حلول ترافق فرق الرعاية</figcaption>
+      </figure>
+    </section>
+    <section class="entry-departments" id="departments" aria-labelledby="departments-title">
+      <div class="entry-section-heading">
+        <div><p class="entry-kicker"><span aria-hidden="true"></span> أقسام Care Pro</p><h2 id="departments-title">اختر تجربة الرعاية المناسبة</h2></div>
+        <p>تصفح الحلول المخصصة لاحتياجك.</p>
+      </div>
+      <div class="entry-department-grid">
+        <a class="entry-department" href="/hospitals/">
+          <div class="entry-department-image"><img src="/images/editorial/clinical-suite.webp" alt="غرفة مستشفى مجهزة بإضاءة طبيعية" loading="lazy"></div>
+          <div class="entry-department-copy">
+            <span class="entry-number" aria-hidden="true">01</span>
+            <h3>تجهيزات المستشفيات</h3>
+            <p>معدات وحلول للمنشآت والمراكز الطبية.</p>
+            <span class="entry-link">استكشف القسم <b aria-hidden="true">←</b></span>
+          </div>
         </a>
-        <a class="selector-choice selector-home" href="/home-devices.html" data-reveal>
-          <img src="/images/site/home-family.webp" alt="زوجان مسنان يبتسمان في منزلهما" fetchpriority="high">
-          <span class="choice-shade"></span><span class="choice-index">02 <i> / 02</i></span><span class="choice-copy"><small>للأفراد والعائلات ومقدمي الرعاية</small><strong>الرعاية المنزلية</strong><span class="choice-action">ادخل إلى القسم <b aria-hidden="true">←</b></span></span><span class="choice-orb" data-morph aria-hidden="true"></span>
+        <a class="entry-department" href="/home-devices.html">
+          <div class="entry-department-image"><img src="/images/editorial/home-companionship.webp" alt="زوجان مسنان يجلسان معًا في المنزل" loading="lazy"></div>
+          <div class="entry-department-copy">
+            <span class="entry-number" aria-hidden="true">02</span>
+            <h3>الرعاية المنزلية</h3>
+            <p>مستلزمات عملية للأفراد والعائلات.</p>
+            <span class="entry-link">استكشف القسم <b aria-hidden="true">←</b></span>
+          </div>
         </a>
       </div>
-      <div class="selector-note" data-reveal><span class="note-mark">✚</span><span><strong>رعاية موثوقة، من اختيارك حتى الاستخدام.</strong><small>فريق Care Pro هنا لمساعدتك في الوصول إلى الحل المناسب.</small></span><a href="/contact/" aria-label="تواصل مع Care Pro">تواصل معنا <b aria-hidden="true">←</b></a></div>
-      <span class="selector-morph" data-morph aria-hidden="true"></span>
     </section>
   </main>
-  <footer class="selector-footer"><span>© <span data-year></span> Care Pro. جميع الحقوق محفوظة.</span><span>3 شارع صلاح ذو الفقار، العباسية، القاهرة</span><span><a href="mailto:careproco@gmail.com">careproco@gmail.com</a></span></footer>
-  <div class="scroll-progress" aria-hidden="true"></div>
-  <script src="/motion.js" defer></script>
+  <footer class="entry-footer">
+    <span>© <span id="entry-year">2026</span> Care Pro</span>
+    <a href="mailto:careproco@gmail.com" dir="ltr">careproco@gmail.com</a>
+    <a href="/contact/">معلومات التواصل</a>
+  </footer>
+  <script>document.getElementById('entry-year').textContent = new Date().getFullYear()</script>
 </body>
 </html>

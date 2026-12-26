@@ -198,7 +198,7 @@ function productCard(product, index) {
         <p class="card-desc">${product.description}</p>
         <div class="card-action-bar">
           <a class="btn order-btn" href="${whatsappContactUrl}" target="_blank" rel="noopener" aria-label="تواصل معنا للاستفسار عن ${product.name}">
-            <span>تواصل للاستفسار</span>
+            <span>استفسر</span>
             <b aria-hidden="true">←</b>
           </a>
         </div>
